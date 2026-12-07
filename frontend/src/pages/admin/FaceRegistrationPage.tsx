@@ -17,11 +17,9 @@ import { useToast } from '../../context/ToastContext';
 import { EmployeeItem } from '../../types';
 
 const GUIDED_ANGLES = [
-  { id: 0, label: 'Front Face', instruction: 'Look straight into the camera with neutral expression.' },
-  { id: 1, label: 'Slight Left', instruction: 'Turn your head slightly to the left.' },
-  { id: 2, label: 'Slight Right', instruction: 'Turn your head slightly to the right.' },
-  { id: 3, label: 'Slight Up', instruction: 'Tilt your chin slightly upward.' },
-  { id: 4, label: 'Slight Down', instruction: 'Tilt your chin slightly downward.' },
+  { id: 0, label: 'Reference 1: Front Face', instruction: 'Look straight into the camera and click Capture Image.' },
+  { id: 1, label: 'Reference 2: Slight Left', instruction: 'Turn your head slightly left and click Capture Image.' },
+  { id: 2, label: 'Reference 3: Slight Right', instruction: 'Turn your head slightly right and click Capture Image.' },
 ];
 
 export function FaceRegistrationPage() {
@@ -32,7 +30,7 @@ export function FaceRegistrationPage() {
   const [selectedEmpId, setSelectedEmpId] = useState(searchParams.get('empId') || '');
   const [selectedEmp, setSelectedEmp] = useState<EmployeeItem | null>(null);
 
-  const [capturedImages, setCapturedImages] = useState<(string | null)[]>([null, null, null, null, null]);
+  const [capturedImages, setCapturedImages] = useState<(string | null)[]>([null, null, null]);
   const [activeSlot, setActiveSlot] = useState(0);
   const [cameraActive, setCameraActive] = useState(false);
   const [submitting, setSubmitting] = useState(false);
@@ -62,29 +60,29 @@ export function FaceRegistrationPage() {
 
   const capturedCount = capturedImages.filter(Boolean).length;
 
-  const handleCapture = () => {
+  const handleCapture = useCallback(() => {
     if (!captureFnRef.current) return;
     const dataUrl = captureFnRef.current();
     if (!dataUrl) {
       showToast('warning', 'Camera not ready', 'Please start the camera before capturing.');
       return;
     }
-    const updated = [...capturedImages];
-    updated[activeSlot] = dataUrl;
-    setCapturedImages(updated);
-
-    // Advance to next empty slot
-    const nextEmpty = updated.findIndex((img, idx) => img === null && idx > activeSlot);
-    if (nextEmpty !== -1) {
-      setActiveSlot(nextEmpty);
-    } else {
-      const anyEmpty = updated.findIndex((img) => img === null);
-      if (anyEmpty !== -1) setActiveSlot(anyEmpty);
-    }
-  };
+    setCapturedImages((prev) => {
+      const updated = [...prev];
+      updated[activeSlot] = dataUrl;
+      const nextEmpty = updated.findIndex((img, idx) => img === null && idx > activeSlot);
+      if (nextEmpty !== -1) {
+        setActiveSlot(nextEmpty);
+      } else {
+        const anyEmpty = updated.findIndex((img) => img === null);
+        if (anyEmpty !== -1) setActiveSlot(anyEmpty);
+      }
+      return updated;
+    });
+  }, [activeSlot, showToast]);
 
   const handleResetAll = () => {
-    setCapturedImages([null, null, null, null, null]);
+    setCapturedImages([null, null, null]);
     setActiveSlot(0);
     setSuccessAngles(null);
   };
@@ -93,7 +91,7 @@ export function FaceRegistrationPage() {
     if (!selectedEmp) return;
     const validImages = capturedImages.filter((img): img is string => Boolean(img));
     if (validImages.length === 0) {
-      showToast('warning', 'No images', 'Please capture at least 1 image (5 recommended).');
+      showToast('warning', 'No images', 'Please capture 3 reference images.');
       return;
     }
 
@@ -107,7 +105,7 @@ export function FaceRegistrationPage() {
         images: validImages,
       });
       setSuccessAngles(res.data.data.registered_angles);
-      showToast('success', 'Face Registered Successfully', `Registered ${res.data.data.registered_angles} angles.`);
+      showToast('success', 'Face Registered Successfully', `Registered ${res.data.data.registered_angles} references.`);
       await loadEmployees();
     } catch (err) {
       showToast('error', 'Registration failed', extractErrorMessage(err));
@@ -130,7 +128,7 @@ export function FaceRegistrationPage() {
       <div>
         <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Face Registration</h1>
         <p className="text-sm text-slate-500 dark:text-slate-400">
-          Authorized administrator enrollment using five guided face angles.
+          Authorized administrator enrollment using 3 manual reference captures.
         </p>
       </div>
 
@@ -140,7 +138,7 @@ export function FaceRegistrationPage() {
         <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
           <strong>Biometric Enrollment Notice:</strong> Captured images are sent securely to the Face Recognition API
           to compute 128-dimensional embeddings. Raw biometric images are not stored in MySQL, browser localStorage, or
-          application logs. The five angles are guided captures for multi-angle coverage.
+          application logs.
         </p>
       </div>
 
@@ -187,7 +185,7 @@ export function FaceRegistrationPage() {
                   <Badge variant="neutral">Status Unavailable</Badge>
                 )}
                 <p className="text-[11px] text-slate-500 mt-1">
-                  Angles: {selectedEmp.registeredAngles}
+                  References: {selectedEmp.registeredAngles}
                 </p>
               </div>
             </div>
@@ -199,11 +197,11 @@ export function FaceRegistrationPage() {
         <div className="grid lg:grid-cols-2 gap-6">
           {/* Live Camera */}
           <Card className="p-5 space-y-4">
-            <div className="flex items-center justify-between">
+            <div className="flex items-center justify-between gap-2">
               <span className="text-sm font-semibold text-slate-900 dark:text-white">
-                Step {activeSlot + 1}: {GUIDED_ANGLES[activeSlot].label}
+                {GUIDED_ANGLES[activeSlot].label}
               </span>
-              <Badge variant="info">{capturedCount}/5 Captured</Badge>
+              <Badge variant="info">{capturedCount}/3 Captured</Badge>
             </div>
 
             <p className="text-xs text-slate-600 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-lg">
@@ -244,17 +242,17 @@ export function FaceRegistrationPage() {
           <Card className="p-5 space-y-5">
             <div className="flex items-center justify-between">
               <h3 className="text-sm font-semibold text-slate-900 dark:text-white">
-                Captured Angles ({capturedCount}/5)
+                Captured References ({capturedCount}/3)
               </h3>
               <div className="w-32 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                 <div
                   className="h-full bg-[#059669] transition-all"
-                  style={{ width: `${(capturedCount / 5) * 100}%` }}
+                  style={{ width: `${(capturedCount / 3) * 100}%` }}
                 />
               </div>
             </div>
 
-            <div className="grid grid-cols-2 sm:grid-cols-3 gap-3">
+            <div className="grid grid-cols-3 gap-3">
               {GUIDED_ANGLES.map((angle, idx) => {
                 const img = capturedImages[idx];
                 const isSelected = activeSlot === idx;
@@ -309,7 +307,7 @@ export function FaceRegistrationPage() {
                 <div>
                   <p className="font-semibold text-[#10B981]">Face Registered Successfully</p>
                   <p className="text-xs text-slate-600 dark:text-slate-300">
-                    {selectedEmp.name} ({selectedEmp.empId}) — Registered Angles: {successAngles}
+                    {selectedEmp.name} ({selectedEmp.empId}) — Registered References: {successAngles}
                   </p>
                 </div>
               </motion.div>

@@ -1,10 +1,11 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { motion } from 'framer-motion';
-import { CheckCircle2, LogIn, LogOut, MapPin, ScanFace, XCircle } from 'lucide-react';
+import { CheckCircle2, Eye, LogIn, LogOut, MapPin, ScanFace, XCircle } from 'lucide-react';
 import { CameraPreview } from '../../components/camera/CameraPreview';
 import { Badge, Button, Card } from '../../components/ui';
 import { useAuth } from '../../context/AuthContext';
 import { useToast } from '../../context/ToastContext';
+import { useEyeBlinkDetector } from '../../hooks/useEyeBlinkDetector';
 import { api, extractErrorMessage } from '../../services/api';
 import { AttendanceRecord } from '../../types';
 import { formatISTTime, formatMinutesToHours } from '../../utils/time';
@@ -30,6 +31,8 @@ export function MarkAttendancePage() {
 
   const captureFnRef = useRef<(() => string | null) | null>(null);
   const [cameraActive, setCameraActive] = useState(false);
+  const [videoElement, setVideoElement] = useState<HTMLVideoElement | null>(null);
+  const [blinkAutoCapture, setBlinkAutoCapture] = useState(true);
   const [processing, setProcessing] = useState(false);
   const [todayRecord, setTodayRecord] = useState<AttendanceRecord | null>(null);
   const [faceStatus, setFaceStatus] = useState<'registered' | 'not_registered' | 'unavailable'>('unavailable');
@@ -62,7 +65,7 @@ export function MarkAttendancePage() {
     loadContext();
   }, [loadContext]);
 
-  const fetchGpsPosition = (): Promise<{
+  const fetchGpsPosition = useCallback((): Promise<{
     latitude: number;
     longitude: number;
     accuracy: number;
@@ -97,59 +100,92 @@ export function MarkAttendancePage() {
         { enableHighAccuracy: true, timeout: 10000, maximumAge: 0 }
       );
     });
-  };
+  }, [gpsEnabled]);
 
-  const handleAttendance = async (action: 'check-in' | 'check-out') => {
-    if (!captureFnRef.current) return;
-    const image = captureFnRef.current();
-    if (!image) {
-      showToast('warning', 'Camera not active', 'Please start your camera before marking attendance.');
-      return;
-    }
-
-    setProcessing(true);
-    setResult(null);
-
-    try {
-      const location = await fetchGpsPosition();
-      if (gpsEnabled && !location) {
-        throw new Error(gpsError || 'GPS location is required when GPS verification is enabled.');
+  const handleAttendance = useCallback(
+    async (action: 'check-in' | 'check-out') => {
+      if (!captureFnRef.current || processing) return;
+      const image = captureFnRef.current();
+      if (!image) {
+        showToast('warning', 'Camera not active', 'Please start your camera before marking attendance.');
+        return;
       }
 
-      const res = await api.post(`/attendance/${action}`, { image, location });
-      const d = res.data.data;
+      setProcessing(true);
+      setResult(null);
 
-      setResult({
-        success: true,
-        title: res.data.message,
-        subtitle: res.data.subMessage,
-        details: {
-          empId: d.empId,
-          name: d.name,
-          time: action === 'check-in' ? d.checkInTime : d.checkOutTime,
-          score: d.faceScore,
-          office: d.officeLocation,
-          status: d.attendanceStatus,
-          workingMinutes: d.totalWorkingMinutes,
-        },
-      });
-      showToast('success', res.data.message, res.data.subMessage);
-      await loadContext();
-    } catch (err) {
-      const msg = extractErrorMessage(err);
-      setResult({
-        success: false,
-        title: action === 'check-in' ? 'Check-In Rejected' : 'Check-Out Rejected',
-        subtitle: msg,
-      });
-      showToast('error', 'Verification Failed', msg);
-    } finally {
-      setProcessing(false);
-    }
-  };
+      try {
+        const location = await fetchGpsPosition();
+        if (gpsEnabled && !location) {
+          throw new Error(gpsError || 'GPS location is required when GPS verification is enabled.');
+        }
+
+        const res = await api.post(`/attendance/${action}`, { image, location });
+        const d = res.data.data;
+
+        setResult({
+          success: true,
+          title: res.data.message,
+          subtitle: res.data.subMessage,
+          details: {
+            empId: d.empId,
+            name: d.name,
+            time: action === 'check-in' ? d.checkInTime : d.checkOutTime,
+            score: d.faceScore,
+            office: d.officeLocation,
+            status: d.attendanceStatus,
+            workingMinutes: d.totalWorkingMinutes,
+          },
+        });
+        showToast('success', res.data.message, res.data.subMessage);
+        await loadContext();
+      } catch (err) {
+        const msg = extractErrorMessage(err);
+        setResult({
+          success: false,
+          title: action === 'check-in' ? 'Check-In Rejected' : 'Check-Out Rejected',
+          subtitle: msg,
+        });
+        showToast('error', 'Verification Failed', msg);
+      } finally {
+        setProcessing(false);
+      }
+    },
+    [fetchGpsPosition, gpsEnabled, gpsError, loadContext, processing, showToast]
+  );
 
   const hasCheckedIn = Boolean(todayRecord?.check_in_time);
   const hasCheckedOut = Boolean(todayRecord?.check_out_time);
+  const canAutoMark = cameraActive && blinkAutoCapture && !processing && (!hasCheckedIn || !hasCheckedOut);
+
+  const { blinkState } = useEyeBlinkDetector({
+    videoElement,
+    enabled: canAutoMark,
+    cooldownMs: 3000,
+    onBlink: () => {
+      const action = hasCheckedIn ? 'check-out' : 'check-in';
+      showToast('info', 'Eye Blink Detected', `Auto-capturing for ${action}...`);
+      handleAttendance(action);
+    },
+  });
+
+  const blinkBanner = !blinkAutoCapture
+    ? null
+    : hasCheckedOut
+      ? 'Attendance completed for today'
+      : blinkState === 'loading'
+        ? 'Loading eye-blink detector...'
+        : blinkState === 'no_face'
+          ? 'Position face inside oval'
+          : blinkState === 'blinking'
+            ? 'Blink detected...'
+            : blinkState === 'captured'
+              ? 'Verifying...'
+              : blinkState === 'unavailable'
+                ? 'Use Check In / Check Out button'
+                : hasCheckedIn
+                  ? 'Blink your eyes to Check Out'
+                  : 'Blink your eyes to Check In';
 
   return (
     <div className="space-y-6 max-w-5xl">
@@ -160,7 +196,7 @@ export function MarkAttendancePage() {
             {user?.name} ({user?.empId}) • {user?.department || 'Employee'}
           </p>
         </div>
-        <div className="flex items-center gap-2">
+        <div className="flex flex-wrap items-center gap-2">
           <Badge variant={faceStatus === 'registered' ? 'success' : 'warning'}>
             <ScanFace className="h-3.5 w-3.5 mr-1" />
             {faceStatus === 'registered'
@@ -178,11 +214,29 @@ export function MarkAttendancePage() {
 
       <div className="grid lg:grid-cols-2 gap-6">
         <Card className="p-5 space-y-4">
+          <div className="flex items-center justify-between text-xs bg-slate-100 dark:bg-slate-800 px-3 py-2 rounded-lg">
+            <span className="text-slate-600 dark:text-slate-300">
+              Blink your eyes in front of the camera to auto-capture & verify.
+            </span>
+            <label className="inline-flex items-center gap-1.5 font-medium text-[#059669] cursor-pointer shrink-0">
+              <input
+                type="checkbox"
+                checked={blinkAutoCapture}
+                onChange={(e) => setBlinkAutoCapture(e.target.checked)}
+                className="rounded text-[#059669]"
+              />
+              <Eye className="h-3.5 w-3.5" />
+              <span>Blink Auto-Capture</span>
+            </label>
+          </div>
+
           <CameraPreview
             overlayGuide="oval"
             autoStart={true}
             scanning={processing}
+            statusBanner={blinkBanner}
             onCameraStateChange={setCameraActive}
+            onVideoElementReady={setVideoElement}
             onCaptureReady={(fn) => {
               captureFnRef.current = fn;
             }}

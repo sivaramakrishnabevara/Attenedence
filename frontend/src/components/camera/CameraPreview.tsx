@@ -4,18 +4,22 @@ import { Button } from '../ui';
 
 interface CameraPreviewProps {
   onCaptureReady?: (captureFn: () => string | null) => void;
+  onVideoElementReady?: (video: HTMLVideoElement | null) => void;
   scanning?: boolean;
   overlayGuide?: 'oval' | 'frame';
   autoStart?: boolean;
   onCameraStateChange?: (active: boolean) => void;
+  statusBanner?: string | null;
 }
 
 export function CameraPreview({
   onCaptureReady,
+  onVideoElementReady,
   scanning = false,
   overlayGuide = 'oval',
   autoStart = false,
   onCameraStateChange,
+  statusBanner,
 }: CameraPreviewProps) {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const streamRef = useRef<MediaStream | null>(null);
@@ -33,7 +37,8 @@ export function CameraPreview({
     }
     setActive(false);
     onCameraStateChange?.(false);
-  }, [onCameraStateChange]);
+    onVideoElementReady?.(null);
+  }, [onCameraStateChange, onVideoElementReady]);
 
   const startCamera = useCallback(
     async (mode: 'user' | 'environment' = facingMode) => {
@@ -61,6 +66,7 @@ export function CameraPreview({
         }
         setActive(true);
         onCameraStateChange?.(true);
+        onVideoElementReady?.(videoRef.current);
       } catch (err) {
         const msg = err instanceof Error ? err.message : '';
         if (msg.toLowerCase().includes('permission') || msg.toLowerCase().includes('notallowed')) {
@@ -148,6 +154,13 @@ export function CameraPreview({
         {/* Scanning Bar Animation (visual feedback only during API request) */}
         {active && scanning && (
           <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#059669] shadow-[0_0_16px_#059669] animate-bounce" />
+        )}
+
+        {/* Live Eye-Blink / Status Pill */}
+        {active && statusBanner && (
+          <div className="pointer-events-none absolute bottom-3 left-1/2 -translate-x-1/2 px-3 py-1 rounded-full bg-slate-950/75 text-white text-xs font-medium backdrop-blur-sm whitespace-nowrap">
+            {statusBanner}
+          </div>
         )}
 
         {!active && (
