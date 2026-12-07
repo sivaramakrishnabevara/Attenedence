@@ -56,9 +56,9 @@ export function EmployeeLayout() {
 
   return (
     <div className="min-h-screen flex bg-[#F8FAFC] dark:bg-slate-950">
-      <aside className="hidden lg:flex w-64 flex-col bg-[#0F172A] text-slate-200 shrink-0">
-        <div className="h-16 flex items-center px-4 border-b border-slate-800">
-          <Logo textClassName="text-white" />
+      <aside className="hidden lg:flex w-64 flex-col bg-white dark:bg-slate-900 border-r border-[#E2E8F0] dark:border-slate-800 text-[#475569] dark:text-slate-200 shrink-0">
+        <div className="h-16 flex items-center px-4 border-b border-[#E2E8F0] dark:border-slate-800">
+          <Logo />
         </div>
         <nav className="flex-1 overflow-y-auto py-4 px-3 space-y-1">
           {employeeNav.map((item) => {
@@ -70,8 +70,8 @@ export function EmployeeLayout() {
                 className={({ isActive }) =>
                   `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                     isActive
-                      ? 'bg-[#2563EB] text-white shadow-sm'
-                      : 'text-slate-300 hover:bg-slate-800/80 hover:text-white'
+                      ? 'bg-[#059669] text-white shadow-sm'
+                      : 'text-[#475569] dark:text-slate-300 hover:bg-[#F8FAFC] dark:hover:bg-slate-800/80 hover:text-[#0F172A] dark:hover:text-white'
                   }`
                 }
               >
@@ -81,10 +81,10 @@ export function EmployeeLayout() {
             );
           })}
         </nav>
-        <div className="p-3 border-t border-slate-800">
+        <div className="p-3 border-t border-[#E2E8F0] dark:border-slate-800">
           <button
             onClick={handleLogout}
-            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-red-400 hover:bg-red-950/40"
+            className="w-full flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium text-[#DC2626] hover:bg-[#FEF2F2] dark:hover:bg-red-950/40"
           >
             <LogOut className="h-4 w-4" />
             <span>Logout</span>
@@ -95,9 +95,9 @@ export function EmployeeLayout() {
       {mobileMenuOpen && (
         <div className="fixed inset-0 z-50 lg:hidden flex">
           <div className="fixed inset-0 bg-slate-950/60" onClick={() => setMobileMenuOpen(false)} />
-          <aside className="relative w-72 max-w-[85vw] bg-[#0F172A] text-slate-200 flex flex-col h-full z-10">
-            <div className="h-16 flex items-center justify-between px-4 border-b border-slate-800">
-              <Logo textClassName="text-white" />
+          <aside className="relative w-72 max-w-[85vw] bg-white dark:bg-slate-900 text-[#475569] dark:text-slate-200 flex flex-col h-full z-10 border-r border-[#E2E8F0] dark:border-slate-800">
+            <div className="h-16 flex items-center justify-between px-4 border-b border-[#E2E8F0] dark:border-slate-800">
+              <Logo />
               <button onClick={() => setMobileMenuOpen(false)} className="p-1.5 text-slate-400">
                 <X className="h-5 w-5" />
               </button>
@@ -112,7 +112,7 @@ export function EmployeeLayout() {
                     onClick={() => setMobileMenuOpen(false)}
                     className={({ isActive }) =>
                       `flex items-center gap-3 px-3 py-2.5 rounded-xl text-sm font-medium ${
-                        isActive ? 'bg-[#2563EB] text-white' : 'text-slate-300 hover:bg-slate-800'
+                        isActive ? 'bg-[#059669] text-white' : 'text-[#475569] dark:text-slate-300 hover:bg-[#F8FAFC] dark:hover:bg-slate-800'
                       }`
                     }
                   >
@@ -144,8 +144,8 @@ export function EmployeeLayout() {
             >
               <Menu className="h-5 w-5" />
             </button>
-            <div className="flex items-center gap-2 text-xs text-slate-500 dark:text-slate-400 bg-slate-100 dark:bg-slate-800 px-3 py-1.5 rounded-full">
-              <Clock className="h-3.5 w-3.5 text-[#2563EB]" />
+            <div className="flex items-center gap-2 text-xs text-[#64748B] dark:text-slate-400 bg-[#F8FAFC] border border-[#E2E8F0] dark:border-slate-700 dark:bg-slate-800 px-3 py-1.5 rounded-full">
+              <Clock className="h-3.5 w-3.5 text-[#059669]" />
               <span className="hidden sm:inline">{dateLabel}</span>
               <span className="font-semibold text-slate-800 dark:text-slate-200">{clock} IST</span>
             </div>
@@ -159,7 +159,7 @@ export function EmployeeLayout() {
               {resolvedTheme === 'dark' ? <Sun className="h-5 w-5" /> : <Moon className="h-5 w-5" />}
             </button>
             <div className="flex items-center gap-2.5 pl-2 border-l border-slate-200 dark:border-slate-800">
-              <div className="h-8 w-8 rounded-full bg-[#6366F1] text-white flex items-center justify-center text-xs font-bold">
+              <div className="h-8 w-8 rounded-full bg-[#3B82F6] text-white flex items-center justify-center text-xs font-bold">
                 {user?.name?.charAt(0).toUpperCase() || 'E'}
               </div>
               <div className="hidden sm:block text-left">

@@ -51,7 +51,7 @@ export function EmployeeDashboardPage() {
               className="h-14 w-14 rounded-2xl object-cover border border-slate-200"
             />
           ) : (
-            <div className="h-14 w-14 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center text-xl font-bold">
+            <div className="h-14 w-14 rounded-2xl bg-[#059669] text-white flex items-center justify-center text-xl font-bold">
               {emp?.name?.charAt(0).toUpperCase() || 'E'}
             </div>
           )}
@@ -64,11 +64,11 @@ export function EmployeeDashboardPage() {
             </p>
             <div className="flex flex-wrap items-center gap-3 mt-2 text-xs text-slate-500">
               <span className="inline-flex items-center gap-1">
-                <MapPin className="h-3.5 w-3.5 text-[#2563EB]" />
+                <MapPin className="h-3.5 w-3.5 text-[#059669]" />
                 Office: {emp?.office_name || 'Unassigned'}
               </span>
               <span className="inline-flex items-center gap-1">
-                <ScanFace className="h-3.5 w-3.5 text-[#6366F1]" />
+                <ScanFace className="h-3.5 w-3.5 text-[#3B82F6]" />
                 Face:{' '}
                 {data.faceStatus === 'registered'
                   ? `Registered (${data.registeredAngles} angles)`
@@ -106,7 +106,7 @@ export function EmployeeDashboardPage() {
         <div className="grid sm:grid-cols-3 gap-4">
           <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4 border border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-2 text-xs text-slate-500">
-              <Clock className="h-4 w-4 text-[#16A34A]" />
+              <Clock className="h-4 w-4 text-[#10B981]" />
               <span>Check-In Time</span>
             </div>
             <p className="text-xl font-bold mt-1">{formatISTTime(att?.check_in_time)}</p>
@@ -120,7 +120,7 @@ export function EmployeeDashboardPage() {
           </div>
           <div className="rounded-xl bg-slate-50 dark:bg-slate-800/50 p-4 border border-slate-200 dark:border-slate-800">
             <div className="flex items-center gap-2 text-xs text-slate-500">
-              <CheckCircle2 className="h-4 w-4 text-[#2563EB]" />
+              <CheckCircle2 className="h-4 w-4 text-[#059669]" />
               <span>Working Hours</span>
             </div>
             <p className="text-xl font-bold mt-1">

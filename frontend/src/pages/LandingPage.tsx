@@ -102,16 +102,16 @@ export function LandingPage() {
             <Logo />
           </a>
           <nav className="hidden md:flex items-center gap-7 text-sm font-medium text-slate-600 dark:text-slate-300">
-            <a href="#home" className="hover:text-[#2563EB] transition-colors">
+            <a href="#home" className="hover:text-[#059669] transition-colors">
               Home
             </a>
-            <a href="#features" className="hover:text-[#2563EB] transition-colors">
+            <a href="#features" className="hover:text-[#059669] transition-colors">
               Features
             </a>
-            <a href="#how-it-works" className="hover:text-[#2563EB] transition-colors">
+            <a href="#how-it-works" className="hover:text-[#059669] transition-colors">
               How It Works
             </a>
-            <Link to="/employee/login" className="hover:text-[#2563EB] transition-colors">
+            <Link to="/employee/login" className="hover:text-[#059669] transition-colors">
               Login
             </Link>
           </nav>
@@ -125,7 +125,7 @@ export function LandingPage() {
             </button>
             <Link
               to="/employee/login"
-              className="px-3.5 py-2 rounded-xl text-sm font-medium bg-[#2563EB] text-white hover:bg-blue-700 transition-colors"
+              className="px-3.5 py-2 rounded-xl text-sm font-medium bg-[#059669] text-white hover:bg-[#047857] transition-colors"
             >
               Sign In
             </Link>
@@ -141,7 +141,7 @@ export function LandingPage() {
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.4 }}
           >
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-blue-50 dark:bg-blue-950/60 border border-blue-200 dark:border-blue-800 text-[#2563EB] text-xs font-semibold mb-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#ECFDF5] dark:bg-blue-950/60 border border-emerald-200 dark:border-blue-800 text-[#059669] text-xs font-semibold mb-5">
               <ScanFace className="h-3.5 w-3.5" />
               <span>Attendance Management Platform</span>
             </div>
@@ -155,7 +155,7 @@ export function LandingPage() {
             <div className="mt-8 flex flex-wrap gap-3">
               <Link
                 to="/employee/login"
-                className="px-6 py-3 rounded-xl bg-[#2563EB] hover:bg-blue-700 text-white font-semibold text-sm shadow-sm transition-colors"
+                className="px-6 py-3 rounded-xl bg-[#059669] hover:bg-[#047857] text-white font-semibold text-sm shadow-sm transition-colors"
               >
                 Start Attendance (Employee Login)
               </Link>
@@ -177,7 +177,7 @@ export function LandingPage() {
           >
             <div className="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
               <div className="flex items-center gap-2">
-                <span className="h-2.5 w-2.5 rounded-full bg-[#16A34A]" />
+                <span className="h-2.5 w-2.5 rounded-full bg-[#10B981]" />
                 <span className="text-xs font-semibold text-slate-700 dark:text-slate-300">
                   Live Biometric Verification Preview
                 </span>
@@ -187,8 +187,8 @@ export function LandingPage() {
 
             <div className="mt-5 grid sm:grid-cols-2 gap-4 items-center">
               <div className="relative rounded-2xl bg-slate-900 aspect-square flex flex-col items-center justify-center p-6 border border-slate-800">
-                <div className="h-32 w-24 rounded-full border-2 border-dashed border-[#2563EB] flex items-center justify-center">
-                  <ScanFace className="h-12 w-12 text-[#2563EB]" />
+                <div className="h-32 w-24 rounded-full border-2 border-dashed border-[#059669] flex items-center justify-center">
+                  <ScanFace className="h-12 w-12 text-[#059669]" />
                 </div>
                 <span className="mt-4 text-xs text-slate-300 font-medium">
                   Camera Face Frame
@@ -197,7 +197,7 @@ export function LandingPage() {
 
               <div className="space-y-3">
                 <div className="rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 p-3.5">
-                  <div className="flex items-center gap-2 text-[#16A34A] font-semibold text-sm">
+                  <div className="flex items-center gap-2 text-[#10B981] font-semibold text-sm">
                     <CheckCircle2 className="h-4 w-4" />
                     <span>Check-In Flow</span>
                   </div>
@@ -206,7 +206,7 @@ export function LandingPage() {
                   </p>
                 </div>
                 <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5">
-                  <div className="flex items-center gap-2 text-[#2563EB] font-semibold text-sm">
+                  <div className="flex items-center gap-2 text-[#059669] font-semibold text-sm">
                     <MapPin className="h-4 w-4" />
                     <span>Office Geofence</span>
                   </div>
@@ -215,7 +215,7 @@ export function LandingPage() {
                   </p>
                 </div>
                 <div className="rounded-xl bg-slate-50 dark:bg-slate-800/60 border border-slate-200 dark:border-slate-700 p-3.5">
-                  <div className="flex items-center gap-2 text-[#6366F1] font-semibold text-sm">
+                  <div className="flex items-center gap-2 text-[#3B82F6] font-semibold text-sm">
                     <FileSpreadsheet className="h-4 w-4" />
                     <span>Audit & Reports</span>
                   </div>
@@ -246,7 +246,7 @@ export function LandingPage() {
                   key={f.title}
                   className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-[#F8FAFC] dark:bg-slate-900 p-6 hover:shadow-md transition-shadow"
                 >
-                  <div className="h-11 w-11 rounded-xl bg-blue-50 dark:bg-blue-950/60 text-[#2563EB] flex items-center justify-center mb-4">
+                  <div className="h-11 w-11 rounded-xl bg-[#ECFDF5] dark:bg-blue-950/60 text-[#059669] flex items-center justify-center mb-4">
                     <Icon className="h-5 w-5" />
                   </div>
                   <h3 className="font-semibold text-slate-900 dark:text-white">{f.title}</h3>
@@ -274,7 +274,7 @@ export function LandingPage() {
               key={s.num}
               className="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6"
             >
-              <span className="text-xs font-bold text-[#2563EB] bg-blue-50 dark:bg-blue-950/60 px-2.5 py-1 rounded-full">
+              <span className="text-xs font-bold text-[#059669] bg-[#ECFDF5] dark:bg-blue-950/60 px-2.5 py-1 rounded-full">
                 Step {s.num}
               </span>
               <h3 className="mt-3 font-semibold text-lg text-slate-900 dark:text-white">
@@ -300,7 +300,7 @@ export function LandingPage() {
             {branding.contactPhone && <span>Phone: {branding.contactPhone}</span>}
             <button
               onClick={() => setShowPrivacy((v) => !v)}
-              className="text-[#2563EB] hover:underline font-medium"
+              className="text-[#059669] hover:underline font-medium"
             >
               Privacy Policy
             </button>

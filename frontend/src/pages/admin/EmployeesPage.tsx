@@ -317,7 +317,7 @@ export function EmployeesPage() {
                             className="h-9 w-9 rounded-full object-cover border border-slate-200"
                           />
                         ) : (
-                          <div className="h-9 w-9 rounded-full bg-blue-100 dark:bg-blue-950 text-[#2563EB] flex items-center justify-center font-bold text-xs">
+                          <div className="h-9 w-9 rounded-full bg-blue-100 dark:bg-blue-950 text-[#059669] flex items-center justify-center font-bold text-xs">
                             {emp.name.charAt(0).toUpperCase()}
                           </div>
                         )}
@@ -358,7 +358,7 @@ export function EmployeesPage() {
                         <button
                           onClick={() => navigate(`/admin/face-registration?empId=${encodeURIComponent(emp.empId)}`)}
                           title="Register / Update Face"
-                          className="p-1.5 rounded-lg text-[#2563EB] hover:bg-blue-50 dark:hover:bg-blue-950/50"
+                          className="p-1.5 rounded-lg text-[#059669] hover:bg-[#ECFDF5] dark:hover:bg-blue-950/50"
                         >
                           <ScanFace className="h-4 w-4" />
                         </button>
@@ -540,7 +540,7 @@ export function EmployeesPage() {
                 type="file"
                 accept="image/jpeg,image/png,image/webp"
                 onChange={(e) => setPhotoFile(e.target.files?.[0] || null)}
-                className="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-blue-50 file:text-[#2563EB] file:font-medium"
+                className="w-full text-xs file:mr-3 file:py-1.5 file:px-3 file:rounded-lg file:border-0 file:bg-[#ECFDF5] file:text-[#059669] file:font-medium"
               />
             </div>
           </div>

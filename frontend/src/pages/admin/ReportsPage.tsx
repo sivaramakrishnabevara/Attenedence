@@ -83,11 +83,11 @@ export function ReportsPage() {
         </div>
         <div className="flex flex-wrap gap-2">
           <Button variant="outline" onClick={() => triggerExport('excel')}>
-            <FileSpreadsheet className="h-4 w-4 text-[#16A34A]" />
+            <FileSpreadsheet className="h-4 w-4 text-[#10B981]" />
             Excel
           </Button>
           <Button variant="outline" onClick={() => triggerExport('csv')}>
-            <Download className="h-4 w-4 text-[#2563EB]" />
+            <Download className="h-4 w-4 text-[#059669]" />
             CSV
           </Button>
           <Button variant="outline" onClick={() => triggerExport('pdf')}>
@@ -182,7 +182,7 @@ export function ReportsPage() {
         </Card>
         <Card className="p-4">
           <span className="text-xs text-slate-500">Present Days</span>
-          <p className="text-xl font-bold text-[#16A34A] mt-1">{summary.presentDays}</p>
+          <p className="text-xl font-bold text-[#10B981] mt-1">{summary.presentDays}</p>
         </Card>
         <Card className="p-4">
           <span className="text-xs text-slate-500">Late Days</span>
@@ -190,11 +190,11 @@ export function ReportsPage() {
         </Card>
         <Card className="p-4">
           <span className="text-xs text-slate-500">Approved Leaves</span>
-          <p className="text-xl font-bold text-[#6366F1] mt-1">{summary.leaveRequestsCount}</p>
+          <p className="text-xl font-bold text-[#3B82F6] mt-1">{summary.leaveRequestsCount}</p>
         </Card>
         <Card className="p-4">
           <span className="text-xs text-slate-500">Total Hours</span>
-          <p className="text-xl font-bold text-[#2563EB] mt-1">{summary.totalWorkingHours}h</p>
+          <p className="text-xl font-bold text-[#059669] mt-1">{summary.totalWorkingHours}h</p>
         </Card>
       </div>
 

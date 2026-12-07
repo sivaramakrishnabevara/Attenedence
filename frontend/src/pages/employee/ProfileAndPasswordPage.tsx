@@ -19,7 +19,7 @@ export function EmployeeProfilePage() {
               className="h-16 w-16 rounded-2xl object-cover border border-slate-200"
             />
           ) : (
-            <div className="h-16 w-16 rounded-2xl bg-[#2563EB] text-white flex items-center justify-center text-2xl font-bold">
+            <div className="h-16 w-16 rounded-2xl bg-[#059669] text-white flex items-center justify-center text-2xl font-bold">
               {user?.name?.charAt(0).toUpperCase() || 'E'}
             </div>
           )}

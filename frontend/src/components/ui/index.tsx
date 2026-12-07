@@ -10,7 +10,7 @@ export function Card({
 }) {
   return (
     <div
-      className={`rounded-2xl border border-slate-200/80 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm ${className}`}
+      className={`rounded-xl border border-[#E2E8F0] dark:border-slate-800 bg-white dark:bg-slate-900 shadow-[0_1px_3px_rgba(15,23,42,0.06)] ${className}`}
     >
       {children}
     </div>
@@ -25,16 +25,16 @@ export function Badge({
   variant?: 'success' | 'warning' | 'danger' | 'info' | 'neutral';
 }) {
   const styles: Record<string, string> = {
-    success: 'bg-emerald-50 text-[#16A34A] border-emerald-200 dark:bg-emerald-950/50 dark:border-emerald-800',
-    warning: 'bg-amber-50 text-[#D97706] border-amber-200 dark:bg-amber-950/50 dark:border-amber-800',
-    danger: 'bg-red-50 text-[#DC2626] border-red-200 dark:bg-red-950/50 dark:border-red-800',
-    info: 'bg-blue-50 text-[#2563EB] border-blue-200 dark:bg-blue-950/50 dark:border-blue-800',
-    neutral: 'bg-slate-100 text-slate-700 border-slate-200 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
+    success: 'bg-[#ECFDF5] text-[#059669] border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-400 dark:border-emerald-800',
+    warning: 'bg-[#FEF3C7] text-[#B45309] border-amber-200 dark:bg-amber-950/50 dark:text-amber-400 dark:border-amber-800',
+    danger: 'bg-[#FEF2F2] text-[#DC2626] border-red-200 dark:bg-red-950/50 dark:text-red-400 dark:border-red-800',
+    info: 'bg-[#EFF6FF] text-[#2563EB] border-blue-200 dark:bg-blue-950/50 dark:text-blue-400 dark:border-blue-800',
+    neutral: 'bg-[#F1F5F9] text-[#64748B] border-[#E2E8F0] dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700',
   };
 
   return (
     <span
-      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium border ${styles[variant]}`}
+      className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-semibold border ${styles[variant]}`}
     >
       {children}
     </span>
@@ -52,12 +52,12 @@ export function Button({
   size?: 'sm' | 'md' | 'lg';
 }) {
   const variants: Record<string, string> = {
-    primary: 'bg-[#2563EB] hover:bg-blue-700 text-white shadow-sm',
-    secondary: 'bg-[#6366F1] hover:bg-indigo-600 text-white shadow-sm',
+    primary: 'bg-[#059669] hover:bg-[#047857] text-white shadow-sm',
+    secondary: 'bg-[#3B82F6] hover:bg-[#2563EB] text-white shadow-sm',
     outline:
-      'border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-slate-50 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200',
-    danger: 'bg-[#DC2626] hover:bg-red-700 text-white shadow-sm',
-    ghost: 'hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300',
+      'border border-[#E2E8F0] dark:border-slate-700 bg-white dark:bg-slate-900 hover:bg-[#F8FAFC] dark:hover:bg-slate-800 text-[#334155] dark:text-slate-200',
+    danger: 'bg-[#DC2626] hover:bg-[#B91C1C] text-white shadow-sm',
+    ghost: 'hover:bg-[#F1F5F9] dark:hover:bg-slate-800 text-[#475569] dark:text-slate-300',
   };
   const sizes: Record<string, string> = {
     sm: 'px-3 py-1.5 text-xs',

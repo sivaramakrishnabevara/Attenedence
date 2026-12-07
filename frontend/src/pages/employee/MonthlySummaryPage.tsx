@@ -77,13 +77,13 @@ export function MonthlySummaryPage() {
         <>
           <div className="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-8 gap-3">
             <Card className="p-3.5"><span className="text-[11px] text-slate-500">Working Days</span><p className="text-lg font-bold">{data.totalWorkingDays}</p></Card>
-            <Card className="p-3.5"><span className="text-[11px] text-slate-500">Present</span><p className="text-lg font-bold text-[#16A34A]">{data.presentDays}</p></Card>
+            <Card className="p-3.5"><span className="text-[11px] text-slate-500">Present</span><p className="text-lg font-bold text-[#10B981]">{data.presentDays}</p></Card>
             <Card className="p-3.5"><span className="text-[11px] text-slate-500">Absent</span><p className="text-lg font-bold text-[#DC2626]">{data.absentDays}</p></Card>
             <Card className="p-3.5"><span className="text-[11px] text-slate-500">Late</span><p className="text-lg font-bold text-[#F59E0B]">{data.lateDays}</p></Card>
-            <Card className="p-3.5"><span className="text-[11px] text-slate-500">Leave</span><p className="text-lg font-bold text-[#6366F1]">{data.leaveDays}</p></Card>
+            <Card className="p-3.5"><span className="text-[11px] text-slate-500">Leave</span><p className="text-lg font-bold text-[#3B82F6]">{data.leaveDays}</p></Card>
             <Card className="p-3.5"><span className="text-[11px] text-slate-500">Holidays</span><p className="text-lg font-bold text-cyan-600">{data.holidaysCount}</p></Card>
             <Card className="p-3.5"><span className="text-[11px] text-slate-500">Hours</span><p className="text-lg font-bold">{formatMinutesToHours(data.totalWorkingMinutes)}</p></Card>
-            <Card className="p-3.5"><span className="text-[11px] text-slate-500">Attendance %</span><p className="text-lg font-bold text-[#2563EB]">{data.attendancePercentage}%</p></Card>
+            <Card className="p-3.5"><span className="text-[11px] text-slate-500">Attendance %</span><p className="text-lg font-bold text-[#059669]">{data.attendancePercentage}%</p></Card>
           </div>
 
           <Card className="p-5">

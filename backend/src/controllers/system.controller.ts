@@ -180,14 +180,15 @@ export async function getSystemHealth(_req: Request, res: Response): Promise<voi
 
   const dbStatus = await testDbConnection();
 
+  const isLocalFaceApi = env.FACE_API_MODE === 'local';
   let faceApi = {
     online: false,
     status: 'offline',
     registeredVectors: 0,
     databaseConnected: false,
-    storageBackend: 'MySQL',
-    detectionModel: 'OpenCV YuNet',
-    recognitionModel: 'OpenCV SFace',
+    storageBackend: isLocalFaceApi ? 'MySQL' : 'PostgreSQL (pgvector)',
+    detectionModel: isLocalFaceApi ? 'OpenCV YuNet' : 'External FastAPI Service',
+    recognitionModel: isLocalFaceApi ? 'OpenCV SFace' : '128-d pgvector (threshold 0.48)',
     responseTimeMs: 0,
   };
 
@@ -200,9 +201,9 @@ export async function getSystemHealth(_req: Request, res: Response): Promise<voi
       status: health.status,
       registeredVectors: health.registered_vectors,
       databaseConnected: health.database_connected !== false,
-      storageBackend: health.storage_backend || 'MySQL',
-      detectionModel: health.detection_model || 'OpenCV YuNet',
-      recognitionModel: health.recognition_model || 'OpenCV SFace',
+      storageBackend: health.storage_backend || (isLocalFaceApi ? 'MySQL' : 'PostgreSQL (pgvector)'),
+      detectionModel: health.detection_model || (isLocalFaceApi ? 'OpenCV YuNet' : 'External FastAPI Service'),
+      recognitionModel: health.recognition_model || (isLocalFaceApi ? 'OpenCV SFace' : '128-d pgvector (threshold 0.48)'),
       responseTimeMs: Date.now() - faceStart,
     };
   } catch {
@@ -211,9 +212,9 @@ export async function getSystemHealth(_req: Request, res: Response): Promise<voi
       status: 'offline',
       registeredVectors: 0,
       databaseConnected: false,
-      storageBackend: 'MySQL',
-      detectionModel: 'OpenCV YuNet',
-      recognitionModel: 'OpenCV SFace',
+      storageBackend: isLocalFaceApi ? 'MySQL' : 'PostgreSQL (pgvector)',
+      detectionModel: isLocalFaceApi ? 'OpenCV YuNet' : 'External FastAPI Service',
+      recognitionModel: isLocalFaceApi ? 'OpenCV SFace' : '128-d pgvector (threshold 0.48)',
       responseTimeMs: Date.now() - faceStart,
     };
   }

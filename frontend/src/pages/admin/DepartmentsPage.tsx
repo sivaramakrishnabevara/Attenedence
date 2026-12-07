@@ -116,11 +116,11 @@ export function DepartmentsPage() {
                   </div>
                   <div>
                     <p className="text-xs text-slate-500">Present Today</p>
-                    <p className="text-base font-bold text-[#16A34A]">{d.presentToday}</p>
+                    <p className="text-base font-bold text-[#10B981]">{d.presentToday}</p>
                   </div>
                   <div>
                     <p className="text-xs text-slate-500">Rate</p>
-                    <p className="text-base font-bold text-[#2563EB]">{d.attendancePercentage}%</p>
+                    <p className="text-base font-bold text-[#059669]">{d.attendancePercentage}%</p>
                   </div>
                 </div>
               </div>

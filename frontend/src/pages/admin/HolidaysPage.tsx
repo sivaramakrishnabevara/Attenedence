@@ -80,7 +80,7 @@ export function HolidaysPage() {
           {holidays.map((h) => (
             <Card key={h.id} className="p-5 flex items-start justify-between gap-3">
               <div>
-                <span className="text-xs font-semibold text-[#2563EB] bg-blue-50 dark:bg-blue-950/50 px-2.5 py-1 rounded-full">
+                <span className="text-xs font-semibold text-[#059669] bg-[#ECFDF5] dark:bg-blue-950/50 px-2.5 py-1 rounded-full">
                   {h.holiday_date}
                 </span>
                 <h3 className="mt-2.5 font-semibold text-slate-900 dark:text-white">

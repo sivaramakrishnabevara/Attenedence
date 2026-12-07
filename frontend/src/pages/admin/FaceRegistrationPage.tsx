@@ -135,8 +135,8 @@ export function FaceRegistrationPage() {
       </div>
 
       {/* Privacy Notice */}
-      <div className="rounded-2xl border border-blue-200 dark:border-blue-900 bg-blue-50/70 dark:bg-blue-950/30 p-4 flex items-start gap-3">
-        <ShieldAlert className="h-5 w-5 text-[#2563EB] shrink-0 mt-0.5" />
+      <div className="rounded-2xl border border-emerald-200 dark:border-blue-900 bg-[#ECFDF5]/70 dark:bg-blue-950/30 p-4 flex items-start gap-3">
+        <ShieldAlert className="h-5 w-5 text-[#059669] shrink-0 mt-0.5" />
         <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
           <strong>Biometric Enrollment Notice:</strong> Captured images are sent securely to the Face Recognition API
           to compute 128-dimensional embeddings. Raw biometric images are not stored in MySQL, browser localStorage, or
@@ -248,7 +248,7 @@ export function FaceRegistrationPage() {
               </h3>
               <div className="w-32 h-2 rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
                 <div
-                  className="h-full bg-[#2563EB] transition-all"
+                  className="h-full bg-[#059669] transition-all"
                   style={{ width: `${(capturedCount / 5) * 100}%` }}
                 />
               </div>
@@ -264,7 +264,7 @@ export function FaceRegistrationPage() {
                     onClick={() => setActiveSlot(idx)}
                     className={`cursor-pointer rounded-xl border p-2 transition-all ${
                       isSelected
-                        ? 'border-[#2563EB] ring-2 ring-[#2563EB]/20'
+                        ? 'border-[#059669] ring-2 ring-[#059669]/20'
                         : 'border-slate-200 dark:border-slate-800'
                     }`}
                   >
@@ -305,9 +305,9 @@ export function FaceRegistrationPage() {
                 animate={{ opacity: 1, scale: 1 }}
                 className="rounded-2xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800 p-4 flex items-center gap-3"
               >
-                <CheckCircle2 className="h-7 w-7 text-[#16A34A] shrink-0" />
+                <CheckCircle2 className="h-7 w-7 text-[#10B981] shrink-0" />
                 <div>
-                  <p className="font-semibold text-[#16A34A]">Face Registered Successfully</p>
+                  <p className="font-semibold text-[#10B981]">Face Registered Successfully</p>
                   <p className="text-xs text-slate-600 dark:text-slate-300">
                     {selectedEmp.name} ({selectedEmp.empId}) — Registered Angles: {successAngles}
                   </p>

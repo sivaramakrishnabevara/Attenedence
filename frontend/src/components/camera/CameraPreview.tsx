@@ -132,13 +132,13 @@ export function CameraPreview({
             {overlayGuide === 'oval' ? (
               <div
                 className={`h-60 w-44 rounded-full border-2 border-dashed transition-colors ${
-                  scanning ? 'border-[#2563EB] animate-pulse' : 'border-white/75'
+                  scanning ? 'border-[#059669] animate-pulse' : 'border-white/75'
                 }`}
               />
             ) : (
               <div
                 className={`h-56 w-56 rounded-2xl border-2 border-dashed ${
-                  scanning ? 'border-[#2563EB] animate-pulse' : 'border-white/75'
+                  scanning ? 'border-[#059669] animate-pulse' : 'border-white/75'
                 }`}
               />
             )}
@@ -147,7 +147,7 @@ export function CameraPreview({
 
         {/* Scanning Bar Animation (visual feedback only during API request) */}
         {active && scanning && (
-          <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#2563EB] shadow-[0_0_16px_#2563EB] animate-bounce" />
+          <div className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-[#059669] shadow-[0_0_16px_#059669] animate-bounce" />
         )}
 
         {!active && (

@@ -19,7 +19,7 @@ export function Logo({ className = 'h-9 w-9', showText = true, textClassName = '
         className={className}
         aria-hidden="true"
       >
-        <rect width="40" height="40" rx="10" fill="#2563EB" />
+        <rect width="40" height="40" rx="10" fill="#059669" />
         {/* Face scanning corner brackets */}
         <path
           d="M9 14V11C9 9.89543 9.89543 9 11 9H14"

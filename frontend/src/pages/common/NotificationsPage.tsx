@@ -62,12 +62,12 @@ export function NotificationsPage() {
             <div
               key={n.id}
               className={`p-4 flex items-start justify-between gap-4 ${
-                n.is_read ? 'opacity-75' : 'bg-blue-50/40 dark:bg-blue-950/20'
+                n.is_read ? 'opacity-75' : 'bg-[#ECFDF5]/40 dark:bg-blue-950/20'
               }`}
             >
               <div>
                 <div className="flex items-center gap-2">
-                  {!n.is_read && <span className="h-2 w-2 rounded-full bg-[#2563EB]" />}
+                  {!n.is_read && <span className="h-2 w-2 rounded-full bg-[#059669]" />}
                   <h3 className="text-sm font-semibold text-slate-900 dark:text-white">{n.title}</h3>
                 </div>
                 <p className="text-sm text-slate-600 dark:text-slate-300 mt-1">{n.message}</p>

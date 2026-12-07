@@ -66,7 +66,7 @@ export function SystemHealthPage() {
         <>
           <Card className="p-5 flex flex-wrap items-center justify-between gap-4">
             <div className="flex items-center gap-3">
-              <Activity className="h-6 w-6 text-[#2563EB]" />
+              <Activity className="h-6 w-6 text-[#059669]" />
               <div>
                 <p className="text-xs text-slate-500">Overall System Status</p>
                 <p className="text-lg font-bold text-slate-900 dark:text-white">
@@ -100,7 +100,7 @@ export function SystemHealthPage() {
             <Card className="p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <Server className="h-5 w-5 text-[#2563EB]" />
+                  <Server className="h-5 w-5 text-[#059669]" />
                   <h3 className="font-semibold">Application Backend</h3>
                 </div>
                 <Badge variant={health.services.backend.status === 'online' ? 'success' : 'danger'}>
@@ -116,7 +116,7 @@ export function SystemHealthPage() {
             <Card className="p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <Database className="h-5 w-5 text-[#6366F1]" />
+                  <Database className="h-5 w-5 text-[#3B82F6]" />
                   <h3 className="font-semibold">MySQL Database</h3>
                 </div>
                 <Badge
@@ -134,7 +134,7 @@ export function SystemHealthPage() {
             <Card className="p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <ScanFace className="h-5 w-5 text-[#16A34A]" />
+                  <ScanFace className="h-5 w-5 text-[#10B981]" />
                   <h3 className="font-semibold">Face Recognition API</h3>
                 </div>
                 <Badge
@@ -161,31 +161,31 @@ export function SystemHealthPage() {
                 </Badge>
               </div>
               <div className="text-xs text-slate-600 dark:text-slate-400 space-y-1">
-                <div>Engine: {health.services.faceRecognitionApi.storageBackend || 'MySQL'}</div>
-                <div>Table: attendance_db.face_embeddings</div>
+                <div>Engine: {health.services.faceRecognitionApi.storageBackend || 'External'}</div>
+                <div>Mode: {health.faceApiMode}</div>
               </div>
             </Card>
 
             <Card className="p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <Cpu className="h-5 w-5 text-[#2563EB]" />
+                  <Cpu className="h-5 w-5 text-[#059669]" />
                   <h3 className="font-semibold">Biometric Models</h3>
                 </div>
                 <Badge variant={health.services.faceRecognitionApi.status === 'online' ? 'success' : 'neutral'}>
-                  Local ONNX
+                  {health.faceApiMode}
                 </Badge>
               </div>
               <div className="text-xs text-slate-600 dark:text-slate-400 space-y-1">
-                <div>Detection: {health.services.faceRecognitionApi.detectionModel || 'OpenCV YuNet'}</div>
-                <div>Recognition: {health.services.faceRecognitionApi.recognitionModel || 'OpenCV SFace'}</div>
+                <div>Detection: {health.services.faceRecognitionApi.detectionModel || 'Face API'}</div>
+                <div>Recognition: {health.services.faceRecognitionApi.recognitionModel || '128-d Embeddings'}</div>
               </div>
             </Card>
 
             <Card className="p-5 space-y-3">
               <div className="flex items-center justify-between">
                 <div className="flex items-center gap-2.5">
-                  <Globe className="h-5 w-5 text-[#6366F1]" />
+                  <Globe className="h-5 w-5 text-[#3B82F6]" />
                   <h3 className="font-semibold">Frontend & Environment</h3>
                 </div>
                 <Badge variant="success">online</Badge>

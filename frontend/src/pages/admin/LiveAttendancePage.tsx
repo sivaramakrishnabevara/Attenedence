@@ -56,7 +56,7 @@ export function LiveAttendancePage() {
         <div>
           <div className="flex items-center gap-2">
             <h1 className="text-2xl font-bold text-slate-900 dark:text-white">Live Attendance</h1>
-            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#16A34A] bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-full">
+            <span className="inline-flex items-center gap-1.5 text-xs font-medium text-[#10B981] bg-emerald-50 dark:bg-emerald-950/50 px-2.5 py-1 rounded-full">
               <Radio className="h-3 w-3 animate-pulse" />
               Auto-refresh (10s)
             </span>

@@ -89,9 +89,9 @@ export function AdminDashboardPage() {
   }
 
   const statCards = [
-    { label: 'Total Employees', value: stats.totalEmployees, icon: Users, color: 'text-[#2563EB]' },
-    { label: 'Active Employees', value: stats.activeEmployees, icon: UserCheck, color: 'text-[#6366F1]' },
-    { label: 'Present Today', value: stats.presentToday, icon: CheckCircle2, color: 'text-[#16A34A]' },
+    { label: 'Total Employees', value: stats.totalEmployees, icon: Users, color: 'text-[#059669]' },
+    { label: 'Active Employees', value: stats.activeEmployees, icon: UserCheck, color: 'text-[#3B82F6]' },
+    { label: 'Present Today', value: stats.presentToday, icon: CheckCircle2, color: 'text-[#10B981]' },
     { label: 'Absent Today', value: stats.absentToday, icon: UserX, color: 'text-[#DC2626]' },
     { label: 'Late Arrivals', value: stats.lateArrivals, icon: Clock, color: 'text-[#F59E0B]' },
     { label: 'On Leave', value: stats.onLeave, icon: UserMinus, color: 'text-purple-600' },
@@ -100,7 +100,7 @@ export function AdminDashboardPage() {
       label: 'Face Registered',
       value: stats.faceApiAvailable ? stats.faceRegistered : 'Unavailable',
       icon: ScanFace,
-      color: 'text-[#16A34A]',
+      color: 'text-[#10B981]',
     },
     {
       label: 'Face Not Registered',
@@ -112,14 +112,14 @@ export function AdminDashboardPage() {
       label: 'Attendance %',
       value: `${stats.attendancePercentage}%`,
       icon: CheckCircle2,
-      color: 'text-[#2563EB]',
+      color: 'text-[#059669]',
     },
   ];
 
   const donutData = [
-    { name: 'Present', value: stats.presentToday, color: '#16A34A' },
+    { name: 'Present', value: stats.presentToday, color: '#10B981' },
     { name: 'Absent', value: stats.absentToday, color: '#DC2626' },
-    { name: 'On Leave', value: stats.onLeave, color: '#6366F1' },
+    { name: 'On Leave', value: stats.onLeave, color: '#3B82F6' },
   ];
 
   return (
@@ -163,7 +163,7 @@ export function AdminDashboardPage() {
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="present" name="Present" fill="#16A34A" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="present" name="Present" fill="#10B981" radius={[4, 4, 0, 0]} />
                 <Bar dataKey="late" name="Late" fill="#F59E0B" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
@@ -210,8 +210,8 @@ export function AdminDashboardPage() {
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend />
-                <Bar dataKey="totalEmployees" name="Total" fill="#6366F1" radius={[4, 4, 0, 0]} />
-                <Bar dataKey="presentCount" name="Present" fill="#2563EB" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="totalEmployees" name="Total" fill="#3B82F6" radius={[4, 4, 0, 0]} />
+                <Bar dataKey="presentCount" name="Present" fill="#059669" radius={[4, 4, 0, 0]} />
               </BarChart>
             </ResponsiveContainer>
           </div>
@@ -229,7 +229,7 @@ export function AdminDashboardPage() {
                 <YAxis allowDecimals={false} tick={{ fontSize: 11 }} />
                 <Tooltip />
                 <Legend />
-                <Line type="monotone" dataKey="successCount" name="Verified" stroke="#16A34A" strokeWidth={2} />
+                <Line type="monotone" dataKey="successCount" name="Verified" stroke="#10B981" strokeWidth={2} />
                 <Line type="monotone" dataKey="failureCount" name="Rejected" stroke="#DC2626" strokeWidth={2} />
               </LineChart>
             </ResponsiveContainer>

@@ -65,11 +65,15 @@ function handleFaceApiError(error: unknown): never {
     }
 
     const status = axiosErr.response.status;
-    const data = axiosErr.response.data;
+    const data = axiosErr.response.data as
+      | string
+      | { detail?: string; message?: string; reason?: string }
+      | undefined;
     const upstreamMsg =
-      (typeof data?.detail === 'string' && data.detail) ||
-      (typeof data?.message === 'string' && data.message) ||
-      (typeof data?.reason === 'string' && data.reason) ||
+      (typeof data === 'string' && data.trim()) ||
+      (typeof data === 'object' && data !== null && typeof data.detail === 'string' && data.detail) ||
+      (typeof data === 'object' && data !== null && typeof data.message === 'string' && data.message) ||
+      (typeof data === 'object' && data !== null && typeof data.reason === 'string' && data.reason) ||
       'Face Recognition API returned an error.';
 
     if (status === 400 || status === 422) {

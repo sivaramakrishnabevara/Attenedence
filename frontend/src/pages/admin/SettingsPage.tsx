@@ -165,7 +165,7 @@ export function SettingsPage() {
                     onClick={() => toggleDay(day)}
                     className={`px-3 py-1.5 rounded-xl text-xs font-medium border transition-colors ${
                       active
-                        ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                        ? 'bg-[#059669] text-white border-[#059669]'
                         : 'border-slate-300 dark:border-slate-700 text-slate-600 dark:text-slate-300'
                     }`}
                   >
@@ -184,7 +184,7 @@ export function SettingsPage() {
                 onChange={(e) =>
                   setSettings({ ...settings, gpsVerificationEnabled: e.target.checked })
                 }
-                className="rounded text-[#2563EB]"
+                className="rounded text-[#059669]"
               />
               <span>Enable GPS Verification</span>
             </label>
@@ -225,7 +225,7 @@ export function SettingsPage() {
                 onClick={() => setMode(m)}
                 className={`px-4 py-2 rounded-xl text-sm font-medium border capitalize ${
                   mode === m
-                    ? 'bg-[#2563EB] text-white border-[#2563EB]'
+                    ? 'bg-[#059669] text-white border-[#059669]'
                     : 'border-slate-300 dark:border-slate-700'
                 }`}
               >

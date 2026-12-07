@@ -33,10 +33,10 @@ export function ToastProvider({ children }: { children: React.ReactNode }) {
   );
 
   const iconMap: Record<ToastType, React.ReactNode> = {
-    success: <CheckCircle2 className="h-5 w-5 text-[#16A34A] shrink-0" />,
+    success: <CheckCircle2 className="h-5 w-5 text-[#10B981] shrink-0" />,
     error: <XCircle className="h-5 w-5 text-[#DC2626] shrink-0" />,
     warning: <AlertTriangle className="h-5 w-5 text-[#F59E0B] shrink-0" />,
-    info: <Info className="h-5 w-5 text-[#2563EB] shrink-0" />,
+    info: <Info className="h-5 w-5 text-[#059669] shrink-0" />,
   };
 
   return (

@@ -241,13 +241,13 @@ export function MarkAttendancePage() {
               <Card
                 className={`p-5 border-2 ${
                   result.success
-                    ? 'border-[#16A34A] bg-emerald-50/50 dark:bg-emerald-950/20'
+                    ? 'border-[#10B981] bg-emerald-50/50 dark:bg-emerald-950/20'
                     : 'border-[#DC2626] bg-red-50/50 dark:bg-red-950/20'
                 }`}
               >
                 <div className="flex items-start gap-3">
                   {result.success ? (
-                    <CheckCircle2 className="h-6 w-6 text-[#16A34A] shrink-0" />
+                    <CheckCircle2 className="h-6 w-6 text-[#10B981] shrink-0" />
                   ) : (
                     <XCircle className="h-6 w-6 text-[#DC2626] shrink-0" />
                   )}

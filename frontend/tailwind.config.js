@@ -9,16 +9,16 @@ export default {
       },
       colors: {
         primary: {
-          DEFAULT: '#2563EB',
+          DEFAULT: '#059669',
           foreground: '#FFFFFF',
         },
         secondary: {
-          DEFAULT: '#6366F1',
+          DEFAULT: '#3B82F6',
           foreground: '#FFFFFF',
         },
-        sidebar: '#0F172A',
-        success: '#16A34A',
-        warning: '#F59E0B',
+        sidebar: '#FFFFFF',
+        success: '#10B981',
+        warning: '#D97706',
         danger: '#DC2626',
       },
     },
