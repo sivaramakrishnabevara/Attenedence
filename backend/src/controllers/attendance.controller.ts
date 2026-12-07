@@ -477,6 +477,56 @@ export async function getTodayAttendance(req: Request, res: Response): Promise<v
   });
 }
 
+export async function checkGeofenceStatus(req: Request, res: Response): Promise<void> {
+  if (!req.user || req.user.role !== 'employee' || !req.user.empId) {
+    throw new UnauthorizedError();
+  }
+  const empId = req.user.empId;
+  const settings = await getSettingsRow();
+  const gpsEnabled = Boolean(settings.gps_verification_enabled);
+
+  const officeRows = await query<RowDataPacket[]>(
+    `SELECT o.id, o.office_name, o.address, o.latitude, o.longitude, o.allowed_radius_meters, o.status
+     FROM employee_office_assignments eoa
+     JOIN office_locations o ON o.id = eoa.office_id
+     WHERE eoa.emp_id = ? LIMIT 1`,
+    [empId]
+  );
+
+  const office = officeRows[0] || null;
+  const allowedRadiusMeters = Number(
+    office?.allowed_radius_meters ?? settings.default_office_radius_meters ?? 50
+  );
+
+  const lat = req.query.lat !== undefined ? Number(req.query.lat) : null;
+  const lng = req.query.lng !== undefined ? Number(req.query.lng) : null;
+
+  let distanceMeters: number | null = null;
+  let withinRadius: boolean | null = null;
+
+  if (office && office.status === 'active' && lat !== null && lng !== null && isValidCoordinate(lat, lng)) {
+    distanceMeters = calculateHaversineDistanceMeters(
+      lat,
+      lng,
+      Number(office.latitude),
+      Number(office.longitude)
+    );
+    withinRadius = distanceMeters <= allowedRadiusMeters;
+  }
+
+  res.json({
+    success: true,
+    data: {
+      gpsEnabled,
+      hasActiveOffice: Boolean(office && office.status === 'active'),
+      officeName: office?.office_name || null,
+      allowedRadiusMeters,
+      distanceMeters,
+      withinRadius,
+    },
+  });
+}
+
 export async function getMyHistory(req: Request, res: Response): Promise<void> {
   if (!req.user || req.user.role !== 'employee' || !req.user.empId) {
     throw new UnauthorizedError();

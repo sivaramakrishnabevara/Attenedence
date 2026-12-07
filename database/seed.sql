@@ -27,7 +27,7 @@ SELECT
   'Asia/Kolkata',
   'DD/MM/YYYY',
   '12h',
-  0,
+  1,
   50,
   150,
   JSON_ARRAY('Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'),

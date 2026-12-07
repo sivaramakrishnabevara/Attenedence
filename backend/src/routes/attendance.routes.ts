@@ -1,6 +1,7 @@
 import { Router } from 'express';
 import rateLimit from 'express-rate-limit';
 import {
+  checkGeofenceStatus,
   checkIn,
   checkOut,
   correctAttendance,
@@ -34,6 +35,7 @@ const asyncHandler =
 router.post('/check-in', requireAuth, requireEmployee, attendanceLimiter, asyncHandler(checkIn));
 router.post('/check-out', requireAuth, requireEmployee, attendanceLimiter, asyncHandler(checkOut));
 router.get('/today', requireAuth, requireEmployee, asyncHandler(getTodayAttendance));
+router.get('/geofence-status', requireAuth, requireEmployee, asyncHandler(checkGeofenceStatus));
 router.get('/my-history', requireAuth, requireEmployee, asyncHandler(getMyHistory));
 router.get('/monthly-summary', requireAuth, requireEmployee, asyncHandler(getMonthlySummary));
 
